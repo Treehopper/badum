@@ -1,0 +1,161 @@
+:root, [data-theme="friendly"] {
+  /* Friendly, and the fallback tokens under every theme (the default theme is Neon, in themes.css): soft lavender with a peach glow at the top, violet punchlines (the Wortl family) */
+  --bg: #f3f0ff;
+  --bg-image: radial-gradient(120% 60% at 50% 0%, #fff3e6 0%, transparent 70%);
+  --surface: #ffffff;
+  --surface-2: #ebe6fd;
+  --text: #2d2459;
+  --muted: #6d6796;
+  --line: #e0daf7;
+  --accent: #7357f6;
+  --accent-ink: #ffffff;
+  --good: #1fa974;
+  --bad: #f2616b;
+  --lol: #ff9d3d;
+  --skip: #9a9cc0;
+  --card: #ffffff;
+  --card-shadow: 0 14px 34px rgba(76, 56, 170, 0.16), 0 2px 6px rgba(76, 56, 170, 0.08);
+  --shadow-soft: rgba(76, 56, 170, 0.14);
+  --radius: 18px;
+  --card-radius: 30px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --joke-font: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --toast-accent: #c9b8ff;
+  color-scheme: light;
+}
+/* Themes (Settings): index.html and lib/theme.ts set data-theme; 'auto' resolves to light or dark. Plain [data-theme]
+   selectors, so a Settings swatch can wear a theme too; themes.css has the rest */
+[data-theme="light"] {
+  --bg: #fbf7f1;
+  --bg-image: none;
+  --surface: #ffffff;
+  --surface-2: #f1ebe2;
+  --text: #1f1a17;
+  --muted: #6f6660;
+  --line: #e8e0d5;
+  --accent: #e2553f;
+  --accent-ink: #ffffff;
+  --good: #1f9d55;
+  --bad: #d64545;
+  --lol: #e9a100;
+  --skip: #7b8794;
+  --card: #ffffff;
+  --card-shadow: 0 10px 30px rgba(40, 25, 10, 0.12), 0 2px 6px rgba(40, 25, 10, 0.08);
+  --shadow-soft: rgba(40, 25, 10, 0.12);
+  --radius: 16px;
+  --card-radius: 26px;
+  --toast-accent: #ff9a85;
+}
+[data-theme="dark"] {
+  --bg: #141110;
+  --surface: #1e1a18;
+  --surface-2: #2a2421;
+  --text: #f4efe9;
+  --muted: #a69c94;
+  --line: #332c28;
+  --accent: #ff7a62;
+  --accent-ink: #1a0b07;
+  --good: #3fbf78;
+  --bad: #ff6b6b;
+  --lol: #ffc23d;
+  --skip: #8d99a6;
+  --card: #241f1c;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --bg-image: none;
+  --shadow-soft: rgba(0, 0, 0, 0.4);
+  --radius: 16px;
+  --card-radius: 26px;
+  --toast-accent: #d23f29;
+  color-scheme: dark;
+}
+[data-theme="black"] {
+  /* true black for OLED screens */
+  --bg: #000000;
+  --surface: #121212;
+  --surface-2: #1d1d1d;
+  --text: #f4f4f4;
+  --muted: #9c9c9c;
+  --line: #262626;
+  --accent: #ff7a62;
+  --accent-ink: #1a0b07;
+  --good: #36c76a;
+  --bad: #ff5a4f;
+  --lol: #ffc23d;
+  --skip: #8d99a6;
+  --card: #141414;
+  --card-shadow: 0 0 0 1px #262626;
+  --bg-image: none;
+  --shadow-soft: rgba(0, 0, 0, 0.4);
+  --radius: 16px;
+  --card-radius: 26px;
+  --toast-accent: #d23f29;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+/* the background on html and body, not only on the screens: an iOS home-screen app shows it below the home indicator,
+   on overscroll and in any gap a viewport change leaves (lib/theme.ts keeps theme-color on it) */
+html, body { margin: 0; padding: 0; height: 100%; background-color: var(--bg); background-image: var(--bg-image); color: var(--text); font-family: var(--font);
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+/* every glow layer painted once, never repeated: wherever iOS shows the page beyond its box (below the home indicator,
+   a short viewport) it is plain --bg, the colour theme-color reports. A separate property, as the shorthand's
+   no-repeat would only reach the last layer of a multi-layer --bg-image */
+html, body, .sheet.full { background-repeat: no-repeat; }
+body { min-height: 100dvh; }
+#app { min-height: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+.screen { min-height: 100dvh; padding: calc(var(--safe-top) + 14px) 16px calc(var(--safe-bottom) + 24px); max-width: 640px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; }
+.topbar h1 { font-size: 22px; flex: 1; }
+.iconbtn { width: 44px; height: 44px; border-radius: 22px; border: none; background: transparent; display: grid; place-items: center; font-size: 22px; color: var(--text); }
+.iconbtn:active { background: var(--surface-2); }
+.iconbtn:disabled { opacity: 0.3; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 16px; color: var(--text); text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.danger { color: var(--bad); }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: 0.5; }
+/* working: a spinning ring in front of the label; the button stays fully visible */
+.btn[aria-busy='true'] { opacity: 1; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.linkbtn { background: none; border: none; color: var(--accent); font-weight: 600; padding: 10px 6px; min-height: 44px; }
+.card-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.spacer { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.pill.accent { background: var(--accent); color: var(--accent-ink); }
+.pill.good { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.pill.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 20px 4px 8px; }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.list > * + * { border-top: 1px solid var(--line); }
+.list-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 52px; background: var(--surface); width: 100%; text-align: left; border: none; }
+input[type='text'], input[type='search'], input[type='url'], input[type='number'], select {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+input[type='range'] { width: 100%; accent-color: var(--accent); }
+input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--accent); }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg); width: 100%; max-width: 640px; max-height: 92dvh; overflow: auto; border-radius: 20px 20px 0 0;
+  padding: 16px 16px calc(var(--safe-bottom) + 16px); animation: sheet-in 0.22s ease-out; }
+/* pinned to the screen edges, not 100dvh: in an iOS home-screen app with a translucent status bar 100dvh is short by the status bar */
+.sheet.full { align-self: stretch; max-height: none; border-radius: 0; padding-top: calc(var(--safe-top) + 14px); background-color: var(--bg); background-image: var(--bg-image); }
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.progressbar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.progressbar > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+.error { color: var(--bad); }
+.toast-host { position: fixed; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 24px); display: flex; justify-content: center; z-index: 60; pointer-events: none; }
+.toast-host.in-stage { position: absolute; bottom: calc(var(--safe-bottom) + 72px); } /* above the swipe screen's Undo row */
+.toast { pointer-events: auto; background: var(--text); color: var(--bg); border-radius: 999px; padding: 10px 16px; font-weight: 600; font-size: 15px;
+  display: flex; gap: 12px; align-items: center; box-shadow: var(--card-shadow); animation: sheet-in 0.2s ease-out; }
+.toast button { background: none; border: none; color: var(--toast-accent); font-weight: 700; padding: 4px; min-height: 32px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

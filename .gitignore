@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+# joke packs whose terms don't allow sharing them (CONTENT.md); built by tools/build-jokes/assemble.ts
+packs/

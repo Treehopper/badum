@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Badum: a laughing snare drum, one stick on the drum ("ba-dum"), one on the cymbal ("tss") -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1240"/><stop offset="1" stop-color="#0b0912"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4009a"/><stop offset="0.45" stop-color="#ff3bd4"/><stop offset="1" stop-color="#b0008a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <line x1="344" y1="150" x2="344" y2="260" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="344" cy="138" rx="118" ry="24" transform="rotate(-14 344 138)" fill="#ffd23f"/>
+  <ellipse cx="344" cy="133" rx="24" ry="10" transform="rotate(-14 344 133)" fill="#fff1b3"/>
+  <g stroke="#ffffff" stroke-width="16" stroke-linecap="round"><line x1="462" y1="64" x2="486" y2="44"/><line x1="474" y1="112" x2="502" y2="112"/><line x1="460" y1="158" x2="484" y2="176"/></g>
+  <path d="M56 286 V414 A164 46 0 0 0 384 414 V286 Z" fill="url(#shell)"/>
+  <path d="M56 404 A164 46 0 0 0 384 404" fill="none" stroke="#ffd23f" stroke-width="12"/>
+  <ellipse cx="220" cy="286" rx="164" ry="46" fill="#ffb3ee"/>
+  <ellipse cx="220" cy="286" rx="140" ry="34" fill="#ffe0f7"/>
+  <!-- sticks: a dark outline so they stand out against the pale drum head, and a bead at the tip -->
+  <g stroke="#2a0f3d" stroke-linecap="round"><g stroke-width="32"><line x1="58" y1="66" x2="262" y2="134"/><line x1="34" y1="178" x2="166" y2="270"/></g><g fill="#2a0f3d" stroke-width="8"><circle cx="262" cy="134" r="17"/><circle cx="166" cy="270" r="17"/></g></g>
+  <g stroke="#ffffff" stroke-linecap="round"><g stroke-width="18"><line x1="58" y1="66" x2="262" y2="134"/><line x1="34" y1="178" x2="166" y2="270"/></g></g>
+  <g fill="#ffffff"><circle cx="262" cy="134" r="15"/><circle cx="166" cy="270" r="15"/></g>
+  <g fill="none" stroke="#2a0f3d" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M130 352 L158 328 L186 352"/><path d="M254 352 L282 328 L310 352"/></g>
+  <path d="M168 370 H272 A52 52 0 0 1 168 370 Z" fill="#2a0f3d"/>
+  <ellipse cx="220" cy="404" rx="28" ry="11" fill="#ff7ae3"/>
+</svg>
