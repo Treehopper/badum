@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { card, cardId, rate, start, swipe, toIntro } from './helpers';
+import { card, cardId, rate, start, swipe, tapCard, toIntro } from './helpers';
 
 const toSettings = async (page: Page) => { await page.getByTestId('to-settings').tap(); await expect(page.getByTestId('theme')).toBeVisible(); };
 const back = (page: Page) => page.getByRole('button', { name: 'Back', exact: true }).tap();
@@ -126,8 +126,39 @@ test('lowering the content level in Settings takes an edgy joke off the screen',
   }
 });
 
-test('hints show on the first card and stay off once switched off', async ({ page }) => {
+test('each hint shows once, in turn, above the card; once switched off, none', async ({ page }) => {
   await start(page);
+  // a punchline still to come: the card's own box says to tap, nothing else
+  if ((await card(page).getAttribute('data-revealed')) === 'false') {
+    await expect(page.getByTestId('hints')).toHaveCount(0);
+    await tapCard(page);
+  }
+  await expect(page.getByTestId('hints')).toHaveAttribute('data-hint', 'side');
+  // never over the joke
+  const [h, c] = [await page.getByTestId('hints').boundingBox(), await card(page).boundingBox()];
+  expect(h!.y + h!.height).toBeLessThanOrEqual(c!.y);
+  await rate(page, 'right');
+  await tapCard(page);
+  await expect(page.getByTestId('hints')).toHaveAttribute('data-hint', 'up');
+  // leaving the stage and coming back does not bring a seen hint back
+  await toSettings(page);
+  await back(page);
+  await rate(page, 'left');
+  await tapCard(page);
+  await expect(page.getByTestId('hints')).toHaveAttribute('data-hint', 'down');
+  await page.reload();
+  await expect(card(page)).toBeVisible();
+  await tapCard(page);
+  await expect(page.getByTestId('hints')).toHaveAttribute('data-hint', 'down');
+  await rate(page, 'down');
+  await tapCard(page);
+  await expect(card(page)).toHaveAttribute('data-revealed', 'true');
+  await expect(page.getByTestId('hints')).toHaveCount(0);
+});
+
+test('hints stay off once switched off', async ({ page }) => {
+  await start(page);
+  await tapCard(page);
   await expect(page.getByTestId('hints')).toBeVisible();
   await toSettings(page);
   await page.getByText('Gesture hints on the first cards').tap();

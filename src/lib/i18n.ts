@@ -30,7 +30,7 @@ const en = {
   allSeenText: 'You have seen all the jokes at this content level. Allow edgier jokes in Settings, or look at your taste.',
   seeTaste: 'See your taste',
   revealBox: 'tap for the punchline',
-  hintTap: '◉ tap for the punchline', hintNot: 'not<br />funny', hintFunny: 'funny',
+  hintSide: ['← not funny', 'funny →'],
   hintUp: '↑ swipe up if you laughed out loud', hintDown: "↓ swipe down if you didn't get it",
   // taste
   share: 'Share', copied: 'Copied to the clipboard', saved: 'Saved the card as an image',
@@ -150,7 +150,7 @@ const de: Dict = {
   allSeenText: 'Du hast alle Witze dieser Stufe gesehen. Erlaube derbere Witze in den Einstellungen oder schau dir deinen Humor an.',
   seeTaste: 'Deinen Humor ansehen',
   revealBox: 'tippen für die Pointe',
-  hintTap: '◉ tippen für die Pointe', hintNot: 'nicht<br />lustig', hintFunny: 'lustig',
+  hintSide: ['← nicht lustig', 'lustig →'],
   hintUp: '↑ nach oben, wenn du laut gelacht hast', hintDown: '↓ nach unten, wenn du ihn nicht verstanden hast',
   share: 'Teilen', copied: 'In die Zwischenablage kopiert', saved: 'Karte als Bild gespeichert',
   cardTitle: 'Mein Humor', cardLaughsAt: 'Am meisten lache ich über', cardTopStyles: 'Lieblingsstile', cardTopics: 'Lieblingsthemen',

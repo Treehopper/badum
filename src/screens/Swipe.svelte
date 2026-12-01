@@ -2,7 +2,7 @@
   /** The swipe stage: right funny, left not funny, up LOL, down skip; tap reveals the punchline.
       Every verdict is stored before the next card comes up. */
   import { onDestroy } from 'svelte';
-  import { app, rate, undo } from '../lib/app.svelte';
+  import { app, rate, seeHints, undo } from '../lib/app.svelte';
   import { gestures } from '../lib/gestures';
   import { go } from '../lib/router.svelte';
   import { toast, hideToast, ui } from '../lib/ui.svelte';
@@ -26,7 +26,6 @@
   let nudge = $state(false);
   let undoPill = $state(false);
   let undoTimer: ReturnType<typeof setTimeout> | undefined;
-  let used = $state(new Set<string>());
   let live = $state('');
 
   const joke = $derived(app.current);
@@ -38,14 +37,14 @@
   const needsReveal = $derived(!!joke?.punchline && !revealed);
   const lift = $derived(fly ? 1 : Math.min(1, Math.max(Math.abs(dx) / 160, Math.abs(dy) / 120)));
   const signal = $derived(app.ratings.filter((r) => r.verdict !== -1).length);
+  /** the next gesture hint not shown yet, once the punchline is up (each on one card, then never again) */
+  const hint = $derived(app.settings.hints && joke && !needsReveal && !flying
+    ? (['side', 'up', 'down'] as const).find((h) => !app.hintsSeen.includes(h)) : undefined);
 
   onDestroy(() => clearTimeout(undoTimer));
 
-  function useHint(h: string) { if (!used.has(h)) used = new Set([...used, h]); }
-
   function reveal() {
     if (!joke || fly) return;
-    useHint('tap');
     if (joke.punchline && !revealed) {
       revealedId = joke.id;
       live = joke.punchline;
@@ -63,7 +62,8 @@
     if (!joke || flying) return;
     // a verdict needs the punchline; skipping does not
     if (needsReveal && dir !== 'down') { dx = 0; dy = 0; return shake(t().tapFirst); }
-    useHint(dir === 'up' || dir === 'down' ? dir : 'side');
+    // the hint on this card has been seen, and so has the gesture just used
+    void seeHints(...(hint ? [hint] : []), dir === 'up' || dir === 'down' ? dir : 'side');
     const id = joke.id;
     flying = { id, dir };
     if (app.settings.haptics) vibrate(dir === 'up' ? 18 : 8);
@@ -133,6 +133,8 @@
     </button>
   </header>
 
+  {#if hint}<Hints {hint} />{/if}
+
   <div class="deck">
     {#if joke}
       {#if app.next}
@@ -157,8 +159,6 @@
   <div class="foot">
     {#if undoPill}<button class="undo" onclick={doUndo} data-testid="undo" data-nogesture>↶ {t().undo}</button>{/if}
   </div>
-
-  {#if app.settings.hints && joke && signal < 3}<Hints {used} {needsReveal} />{/if}
 
   <div class="sr-only" aria-live="polite">{live}</div>
   <!-- the swipes as buttons, for VoiceOver (a sighted keyboard has the arrow keys and Space) -->

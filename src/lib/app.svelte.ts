@@ -23,6 +23,8 @@ export const app = $state({
   ratings: [] as Rating[],
   settings: { ...DEFAULT_SETTINGS } as Settings,
   introDone: false,
+  /** the gesture hints already shown (each on one card only, see Hints.svelte) */
+  hintsSeen: [] as string[],
   current: undefined as Joke | undefined,
   next: undefined as Joke | undefined,
   /** the last verdict, for Undo: with the rating it replaced (a skipped joke rated again) and where that stood */
@@ -90,11 +92,13 @@ async function usePool(lang: Lang, onScreen?: string | null) {
 
 export async function boot() {
   try {
-    const [settings, introDone] = await Promise.all([db.getKv<Partial<Settings>>('settings'), db.getKv<boolean>('introDone')]);
+    const [settings, introDone, hintsSeen] = await Promise.all([db.getKv<Partial<Settings>>('settings'), db.getKv<boolean>('introDone'),
+      db.getKv<string[]>('hintsSeen')]);
     // settings from before the language choice: they still had the first, earthy theme, so they get today's default
     const upgrade = settings && !settings.lang ? { theme: DEFAULT_SETTINGS.theme } : {};
     app.settings = { ...DEFAULT_SETTINGS, lang: deviceLang(), ...settings, ...upgrade };
     app.introDone = !!introDone;
+    app.hintsSeen = hintsSeen ?? [];
     await usePool(app.settings.lang, await db.getKv<string>('current'));
     void saveCurrent();
     app.ready = true;
@@ -195,6 +199,13 @@ export async function updateSettings(patch: Partial<Settings>) {
   }
 }
 
+export async function seeHints(...hints: string[]) {
+  if (hints.every((h) => app.hintsSeen.includes(h))) return;
+  const seen = [...new Set([...app.hintsSeen, ...hints])];
+  app.hintsSeen = seen;
+  await db.setKv('hintsSeen', seen);
+}
+
 export async function finishIntro() {
   app.introDone = true;
   await db.setKv('introDone', true);
@@ -263,5 +274,6 @@ export async function resetAll() {
   app.settings = { ...DEFAULT_SETTINGS, lang: app.settings.lang };
   await db.setKv('settings', $state.snapshot(app.settings));
   app.introDone = false;
+  app.hintsSeen = [];
   await usePool(app.settings.lang);
 }

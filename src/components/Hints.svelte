@@ -1,32 +1,27 @@
 <script lang="ts">
-  /** Gesture hints over the first cards (as in Chapter 0): each goes away once its gesture has been used. */
+  /** One gesture hint, in a line of its own above the card so it never covers the joke. Swipe.svelte shows each
+      once, in turn: left/right, up, down. Tapping needs none: the card's own box says "tap for the punchline". */
   import { t } from '../lib/i18n';
-  let { used, needsReveal }: { used: Set<string>; needsReveal: boolean } = $props();
+  let { hint }: { hint: 'side' | 'up' | 'down' } = $props();
 </script>
 
-<div class="hints" aria-hidden="true" data-testid="hints">
-  {#if needsReveal && !used.has('tap')}<div class="h mid">{t().hintTap}</div>{/if}
-  {#if !needsReveal && !used.has('side')}
-    <div class="h left"><span class="arrow">←</span><br />{@html t().hintNot}</div>
-    <div class="h right"><span class="arrow">→</span><br />{t().hintFunny}</div>
+<div class="hints" aria-hidden="true" data-testid="hints" data-hint={hint}>
+  {#if hint === 'side'}
+    <span class="h left">{t().hintSide[0]}</span><span class="h right">{t().hintSide[1]}</span>
+  {:else}
+    <span class="h">{hint === 'up' ? t().hintUp : t().hintDown}</span>
   {/if}
-  {#if !needsReveal && !used.has('up')}<div class="h top">{t().hintUp}</div>{/if}
-  {#if !used.has('down') && used.has('side') && used.has('up')}<div class="h bottom">{t().hintDown}</div>{/if}
 </div>
 
 <style>
-  .hints { position: absolute; inset: 0; pointer-events: none; color: white; font-weight: 700; z-index: 3; }
-  .h { position: absolute; text-align: center; font-size: 15px; padding: 6px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.66);
+  .hints { flex: none; display: flex; justify-content: center; gap: 10px; width: min(90vw, 440px); margin: 2px auto 0; pointer-events: none; }
+  .hints:has(.left) { justify-content: space-between; }
+  .h { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 12px; background: var(--text); color: var(--bg);
     animation: pulse 1.6s ease-in-out infinite; }
-  .h.mid, .h.top, .h.bottom { left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100% - 32px); }
-  .h.mid { top: 62%; }
-  .h.top { bottom: calc(var(--safe-bottom) + 88px); }
-  .h.bottom { bottom: calc(var(--safe-bottom) + 88px); }
-  .arrow { font-size: 26px; line-height: 1; }
-  .h.left { left: 4px; top: 48%; font-size: 14px; animation: drift-left 1.6s ease-in-out infinite; }
-  .h.right { right: 4px; top: 48%; font-size: 14px; animation: drift-right 1.6s ease-in-out infinite; }
+  .h.left { animation-name: drift-left; }
+  .h.right { animation-name: drift-right; }
   @keyframes pulse { 50% { opacity: 0.7; } }
-  @keyframes drift-left { 0%, 100% { transform: translateX(6px); opacity: 1; } 60% { transform: translateX(-4px); opacity: 0.7; } }
-  @keyframes drift-right { 0%, 100% { transform: translateX(-6px); opacity: 1; } 60% { transform: translateX(4px); opacity: 0.7; } }
-  @media (prefers-reduced-motion: reduce) { .h.left, .h.right { animation: pulse 1.6s ease-in-out infinite; } }
+  @keyframes drift-left { 0%, 100% { transform: translateX(4px); opacity: 1; } 60% { transform: translateX(-3px); opacity: 0.7; } }
+  @keyframes drift-right { 0%, 100% { transform: translateX(-4px); opacity: 1; } 60% { transform: translateX(3px); opacity: 0.7; } }
+  @media (prefers-reduced-motion: reduce) { .h.left, .h.right { animation-name: pulse; } }
 </style>
